@@ -44,19 +44,19 @@ Find your problem in section 1, the symptom in section 3, or the project stage i
 
 ## 3. Something is going wrong (symptom to fix)
 
-| Symptom | Likely cause | Try | Paper |
-| --- | --- | --- | --- |
-| Fuel use improves but collisions rise | LLM trades safety for the objective it was asked to improve | Score candidates on collision first with a fixed selection rule; keep safety as a constraint | P2, P5, P20 |
-| Reward gets worse over iterations | Noisy feedback, one candidate per iteration | Sample several candidates and keep the best so far | P4, P3 |
-| LLM ignores or overuses one reward term | It only sees total return | Log each component's contribution and feed it back | P4 |
-| Too many training runs | Every candidate trained fully | Pre-screen with a preference check on safe vs collision trajectories | P10 |
-| Generated reward code crashes | LLM guessing the simulator's interface | Provide a structured abstraction; retry on execution errors | P11 |
-| Agent fails in a degraded scenario and nothing helps | Scenario may be infeasible | Add a feasibility check before using it | P6, P9 |
-| Reward edit changes learning speed but not behaviour | It is pure shaping | Classify with the potential-based test | P13 |
-| Policy cannot follow new priority weights | Weights outside the trained family | Conditioned policies cover only trained reward families; use the LLM for genuinely new terms | P12 |
-| Gains do not transfer to other degradations | Overfit to one scenario | Evaluate on a graded set; vary degradation settings in training | P7, P19, P21 |
-| Mixed results across metrics | Normal in this setting | Report all metrics against the expert baseline | P3 |
-| Learning destabilises when the reward changes | Large or frequent changes (my suggestion, no paper) | Limit how much and how often the reward changes between runs | none |
+| Symptom                                              | Likely cause                                                | Try                                                                                          | Paper        |
+| ---------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------ |
+| Fuel use improves but collisions rise                | LLM trades safety for the objective it was asked to improve | Score candidates on collision first with a fixed selection rule; keep safety as a constraint | P2, P5, P20  |
+| Reward gets worse over iterations                    | Noisy feedback, one candidate per iteration                 | Sample several candidates and keep the best so far                                           | P4, P3       |
+| LLM ignores or overuses one reward term              | It only sees total return                                   | Log each component's contribution and feed it back                                           | P4           |
+| Too many training runs                               | Every candidate trained fully                               | Pre-screen with a preference check on safe vs collision trajectories                         | P10          |
+| Generated reward code crashes                        | LLM guessing the simulator's interface                      | Provide a structured abstraction; retry on execution errors                                  | P11          |
+| Agent fails in a degraded scenario and nothing helps | Scenario may be infeasible                                  | Add a feasibility check before using it                                                      | P6, P9       |
+| Reward edit changes learning speed but not behaviour | It is pure shaping                                          | Classify with the potential-based test                                                       | P13          |
+| Policy cannot follow new priority weights            | Weights outside the trained family                          | Conditioned policies cover only trained reward families; use the LLM for genuinely new terms | P12          |
+| Gains do not transfer to other degradations          | Overfit to one scenario                                     | Evaluate on a graded set; vary degradation settings in training                              | P7, P19, P21 |
+| Mixed results across metrics                         | Normal in this setting                                      | Report all metrics against the expert baseline                                               | P3           |
+| Learning destabilises when the reward changes        | Large or frequent changes (my suggestion, no paper)         | Limit how much and how often the reward changes between runs                                 | none         |
 
 ## 4. Method path (stage to paper)
 

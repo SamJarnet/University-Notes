@@ -15,6 +15,7 @@ Tags:
 	![[Pasted image 20261028142537.png]]
 - Simplified:
 	![[Pasted image 20261028142559.png]]
+
 $P_c$ Estimated probability of collision
 $u_x$ Relative position offset along the $x$-axis in the encounter plane
 $u_y$ Relative position offset along the $y$-axis in the encounter plane
