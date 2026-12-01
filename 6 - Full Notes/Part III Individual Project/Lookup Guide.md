@@ -44,19 +44,19 @@ Find your problem in section 1, the symptom in section 3, or the project stage i
 
 ## 3. Something is going wrong (symptom to fix)
 
-| Symptom | Likely cause | Try | Paper |
-| --- | --- | --- | --- |
-| Fuel use improves but collisions rise | LLM trades safety for the objective it was asked to improve | Score candidates on collision first with a fixed selection rule; keep safety as a constraint | P2, P5, P20 |
-| Reward gets worse over iterations | Noisy feedback, one candidate per iteration | Sample several candidates and keep the best so far | P4, P3 |
-| LLM ignores or overuses one reward term | It only sees total return | Log each component's contribution and feed it back | P4 |
-| Too many training runs | Every candidate trained fully | Pre-screen with a preference check on safe vs collision trajectories | P10 |
-| Generated reward code crashes | LLM guessing the simulator's interface | Provide a structured abstraction; retry on execution errors | P11 |
-| Agent fails in a degraded scenario and nothing helps | Scenario may be infeasible | Add a feasibility check before using it | P6, P9 |
-| Reward edit changes learning speed but not behaviour | It is pure shaping | Classify with the potential-based test | P13 |
-| Policy cannot follow new priority weights | Weights outside the trained family | Conditioned policies cover only trained reward families; use the LLM for genuinely new terms | P12 |
-| Gains do not transfer to other degradations | Overfit to one scenario | Evaluate on a graded set; vary degradation settings in training | P7, P19, P21 |
-| Mixed results across metrics | Normal in this setting | Report all metrics against the expert baseline | P3 |
-| Learning destabilises when the reward changes | Large or frequent changes (my suggestion, no paper) | Limit how much and how often the reward changes between runs | none |
+| Symptom                                              | Likely cause                                                | Try                                                                                          | Paper        |
+| ---------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------ |
+| Fuel use improves but collisions rise                | LLM trades safety for the objective it was asked to improve | Score candidates on collision first with a fixed selection rule; keep safety as a constraint | P2, P5, P20  |
+| Reward gets worse over iterations                    | Noisy feedback, one candidate per iteration                 | Sample several candidates and keep the best so far                                           | P4, P3       |
+| LLM ignores or overuses one reward term              | It only sees total return                                   | Log each component's contribution and feed it back                                           | P4           |
+| Too many training runs                               | Every candidate trained fully                               | Pre-screen with a preference check on safe vs collision trajectories                         | P10          |
+| Generated reward code crashes                        | LLM guessing the simulator's interface                      | Provide a structured abstraction; retry on execution errors                                  | P11          |
+| Agent fails in a degraded scenario and nothing helps | Scenario may be infeasible                                  | Add a feasibility check before using it                                                      | P6, P9       |
+| Reward edit changes learning speed but not behaviour | It is pure shaping                                          | Classify with the potential-based test                                                       | P13          |
+| Policy cannot follow new priority weights            | Weights outside the trained family                          | Conditioned policies cover only trained reward families; use the LLM for genuinely new terms | P12          |
+| Gains do not transfer to other degradations          | Overfit to one scenario                                     | Evaluate on a graded set; vary degradation settings in training                              | P7, P19, P21 |
+| Mixed results across metrics                         | Normal in this setting                                      | Report all metrics against the expert baseline                                               | P3           |
+| Learning destabilises when the reward changes        | Large or frequent changes (my suggestion, no paper)         | Limit how much and how often the reward changes between runs                                 | none         |
 
 ## 4. Method path (stage to paper)
 
@@ -73,32 +73,32 @@ Find your problem in section 1, the symptom in section 3, or the project stage i
 
 ## 5. Paper cheat sheet
 
-| P | Paper | Core idea | Link |
-| --- | --- | --- | --- |
-| 1 | Adaptive Reward Design survey (2026) | Taxonomy by driver of reward change | [IJCAI](https://www.ijcai.org/proceedings/2026/863) |
-| 2 | Balancing Act (2024) | LLM generates, social-choice rule selects | [arXiv](https://arxiv.org/abs/2408.12112) |
-| 3 | LARGE, LEO routing (2026) | LLM reward plus simulator feedback near expert level | [arXiv](https://arxiv.org/abs/2608.01649) |
-| 4 | Eureka (2024) | Evolutionary LLM reward search with reward reflection | [arXiv](https://arxiv.org/abs/2310.12931) |
-| 5 | Mu et al. (2024) | Safe RL, variable debris count, LSTM, P3O | [DOI](https://doi.org/10.1016/j.ast.2024.109131) |
-| 6 | PAIRED (2020) | Regret-based adversarial environment design | [arXiv](https://arxiv.org/abs/2012.02096) |
-| 7 | ACCEL (2022) | Small edits to high-regret levels | [PMLR](https://proceedings.mlr.press/v162/parker-holder22a.html) |
-| 8 | EnvGen (2024) | LLM environments from agent weakness reports | [arXiv](https://arxiv.org/abs/2403.12014) |
-| 9 | Eurekaverse (2025) | LLM-generated learnable curriculum | [PMLR](https://proceedings.mlr.press/v270/liang25a.html) |
-| 10 | CARD (2024) | Trajectory-preference pre-screening | [arXiv](https://arxiv.org/abs/2410.14660) |
-| 11 | Text2Reward (2024) | Language goal to dense reward code | [arXiv](https://arxiv.org/abs/2309.11489) |
-| 12 | Reward-Conditioned RL (2026) | Policy conditioned on reward parameters | [arXiv](https://arxiv.org/abs/2603.05066) |
-| 13 | Ng et al. (1999) | Potential-based shaping preserves the optimal policy | [PDF](https://ai.stanford.edu/~ang/papers/shaping-icml99.pdf) |
-| 14 | NASA CARA | Pc, miss distance, thresholds | [NASA](https://www.nasa.gov/cara/) |
-| 15 | Narvekar et al. (2020) | Curriculum framework and evaluation metrics | [JMLR](https://jmlr.org/beta/papers/v21/20-212.html) |
-| 16 | Language to Rewards (2023) | Reward as the language-to-control interface | [arXiv](https://arxiv.org/abs/2306.08647) |
-| 17 | LLM/VLM-integrated RL survey | Where LLMs sit in RL; reward-design section | [arXiv](https://arxiv.org/abs/2502.15214) |
-| 18 | MAESTRO | Offline LLM shapes tasks and rewards | [arXiv](https://arxiv.org/abs/2511.19253) |
-| 19 | DrEureka (2024) | LLM designs reward and domain randomisation | [Project](https://rpl.cs.utexas.edu/publications/2024/07/15/ma-rss24-dreureka/) |
-| 20 | Skalse et al. (2022) | Formal reward hacking | [Scholar](https://scholar.google.com/scholar?q=Defining+and+Characterizing+Reward+Hacking) |
-| 21 | Zhang et al. (2020) | State-adversarial MDPs, observation robustness | [Scholar](https://scholar.google.com/scholar?q=Robust+Deep+Reinforcement+Learning+against+Adversarial+Perturbations+on+State+Observations) |
-| 22 | CPO and CMDPs | Constrained RL background | [Scholar](https://scholar.google.com/scholar?q=Constrained+Policy+Optimization+Achiam) |
-| 23 | Yang et al. (2019) | Preference-conditioned multi-objective RL | [Scholar](https://scholar.google.com/scholar?q=A+Generalized+Algorithm+for+Multi-Objective+Reinforcement+Learning+and+Policy+Adaptation) |
-| 24 | Bourriez (2023), Paduraru (2025), PPO preprint | More collision-avoidance baselines | [Bourriez](https://arxiv.org/abs/2310.18966) |
+| P   | Paper                                          | Core idea                                             | Link                                                                                                                                       |
+| --- | ---------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | Adaptive Reward Design survey (2026)           | Taxonomy by driver of reward change                   | [IJCAI](https://www.ijcai.org/proceedings/2026/863)                                                                                        |
+| 2   | Balancing Act (2024)                           | LLM generates, social-choice rule selects             | [arXiv](https://arxiv.org/abs/2408.12112)                                                                                                  |
+| 3   | LARGE, LEO routing (2026)                      | LLM reward plus simulator feedback near expert level  | [arXiv](https://arxiv.org/abs/2608.01649)                                                                                                  |
+| 4   | Eureka (2024)                                  | Evolutionary LLM reward search with reward reflection | [arXiv](https://arxiv.org/abs/2310.12931)                                                                                                  |
+| 5   | Mu et al. (2024)                               | Safe RL, variable debris count, LSTM, P3O             | [DOI](https://doi.org/10.1016/j.ast.2024.109131)                                                                                           |
+| 6   | PAIRED (2020)                                  | Regret-based adversarial environment design           | [arXiv](https://arxiv.org/abs/2012.02096)                                                                                                  |
+| 7   | ACCEL (2022)                                   | Small edits to high-regret levels                     | [PMLR](https://proceedings.mlr.press/v162/parker-holder22a.html)                                                                           |
+| 8   | EnvGen (2024)                                  | LLM environments from agent weakness reports          | [arXiv](https://arxiv.org/abs/2403.12014)                                                                                                  |
+| 9   | Eurekaverse (2025)                             | LLM-generated learnable curriculum                    | [PMLR](https://proceedings.mlr.press/v270/liang25a.html)                                                                                   |
+| 10  | CARD (2024)                                    | Trajectory-preference pre-screening                   | [arXiv](https://arxiv.org/abs/2410.14660)                                                                                                  |
+| 11  | Text2Reward (2024)                             | Language goal to dense reward code                    | [arXiv](https://arxiv.org/abs/2309.11489)                                                                                                  |
+| 12  | Reward-Conditioned RL (2026)                   | Policy conditioned on reward parameters               | [arXiv](https://arxiv.org/abs/2603.05066)                                                                                                  |
+| 13  | Ng et al. (1999)                               | Potential-based shaping preserves the optimal policy  | [PDF](https://ai.stanford.edu/~ang/papers/shaping-icml99.pdf)                                                                              |
+| 14  | NASA CARA                                      | Pc, miss distance, thresholds                         | [NASA](https://www.nasa.gov/cara/)                                                                                                         |
+| 15  | Narvekar et al. (2020)                         | Curriculum framework and evaluation metrics           | [JMLR](https://jmlr.org/beta/papers/v21/20-212.html)                                                                                       |
+| 16  | Language to Rewards (2023)                     | Reward as the language-to-control interface           | [arXiv](https://arxiv.org/abs/2306.08647)                                                                                                  |
+| 17  | LLM/VLM-integrated RL survey                   | Where LLMs sit in RL; reward-design section           | [arXiv](https://arxiv.org/abs/2502.15214)                                                                                                  |
+| 18  | MAESTRO                                        | Offline LLM shapes tasks and rewards                  | [arXiv](https://arxiv.org/abs/2511.19253)                                                                                                  |
+| 19  | DrEureka (2024)                                | LLM designs reward and domain randomisation           | [Project](https://rpl.cs.utexas.edu/publications/2024/07/15/ma-rss24-dreureka/)                                                            |
+| 20  | Skalse et al. (2022)                           | Formal reward hacking                                 | [Scholar](https://scholar.google.com/scholar?q=Defining+and+Characterizing+Reward+Hacking)                                                 |
+| 21  | Zhang et al. (2020)                            | State-adversarial MDPs, observation robustness        | [Scholar](https://scholar.google.com/scholar?q=Robust+Deep+Reinforcement+Learning+against+Adversarial+Perturbations+on+State+Observations) |
+| 22  | CPO and CMDPs                                  | Constrained RL background                             | [Scholar](https://scholar.google.com/scholar?q=Constrained+Policy+Optimization+Achiam)                                                     |
+| 23  | Yang et al. (2019)                             | Preference-conditioned multi-objective RL             | [Scholar](https://scholar.google.com/scholar?q=A+Generalized+Algorithm+for+Multi-Objective+Reinforcement+Learning+and+Policy+Adaptation)   |
+| 24  | Bourriez (2023), Paduraru (2025), PPO preprint | More collision-avoidance baselines                    | [Bourriez](https://arxiv.org/abs/2310.18966)                                                                                               |
 
 ## 6. Confidence notes
 
